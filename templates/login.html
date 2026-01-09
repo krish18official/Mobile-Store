@@ -1,0 +1,37 @@
+{% extends 'view.html' %}
+{% block content %}
+
+    <div class="container-fluid justify-content-center mt-5 pt-5 mb-5">
+        <center><h2>Login</h2></center>
+        <form  method='POST' id="login" style="width: 400px; margin: auto;">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label name="username" class="form-label">Username</label>
+                <input type="text" for="login" class="form-control" name="username" placeholder="Enter username">
+            </div>
+            <div class="mb-3">
+                <label name="password" class="form-label">Password</label>
+                <input type="password" for="login" class="form-control"  name="password" placeholder="Enter password">
+            </div>
+            <center><button type="submit" class="btn btn-primary" >Login</button></center>
+            
+        </form>
+        <br>
+        
+        <div>
+            <center>
+                <h4 style="color: red;">{{msg}}</h4>
+            </center>
+            {% if messages %}
+            
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            
+            {% endif %}
+
+        </div>
+
+    </div>
+
+{% endblock %}

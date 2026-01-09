@@ -1,0 +1,44 @@
+
+{% extends 'view.html' %}
+{% block content %}
+{% load static %}
+    <section>
+        <div class="container-fluid justify-content-center">
+    <div class="container">
+        <center><h2>Mobiles</h2></center>
+    </div>
+       {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+    <div class="conatiner">
+        <div class="row">
+            {% for product in products %}
+                <div class="card" style="width: 24%; height: 300px; margin-bottom: 5px; margin-right: 5px;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{product.name}}</h5>
+                        <img src="{{ product.images.url }}" class="card-img-top" alt="Mobile 1" style="height: 150px";>
+                        <p class="card-text">{{product.product_description}}</p>
+                        <center><a href="{% url 'View' product.id %}" class="btn btn-secondary">view</a></center>
+                    </div>
+                </div>
+            {% if forloop.counter|divisibleby:4 %}
+            </div>
+            <div class="row">
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+        
+            
+    
+    
+</div>
+    </section>
+
+<hr class="container-fluid " >
+
+{% endblock %}

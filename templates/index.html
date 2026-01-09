@@ -1,0 +1,103 @@
+
+{% extends 'view.html' %}
+{% block content %}
+{% load static %}
+    <section >
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" style="margin-left: 85%;">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="container-fluid " style="height: 100%; display: flex;">
+            <div class="text-center " style=" color:black; font-family: sans-serif; margin: auto;">
+                <h3>Welcome {{name}}</h3>
+                <h2>
+                    50% OFF <br>on all Apple Products! <br>Use code APPLE50 at checkout.
+                </h2>
+                <center><a class="btn btn-secondary" href="{% url 'Product' %}">hurry up!</a></center>
+            </div>
+            <div >
+                <img src="{% static 'images/banner-image.png' %}"   alt="...">
+            </div>
+        </div>
+        </section>  
+        <br>
+        <hr>
+        <section class="container-fluid justify-content-center mb-4 pt-3">
+            <center>
+                <div style="background-color: cadetblue;width:100%;height:60px;">
+                    <h2 style="padding-top: 10px;">Shop Our New Product</h2>
+                </div>
+            </center>
+            <hr>
+            <div class="row" style="width:100%; height: 200px; display:flex">
+                <div class="col" >
+                    <img src="{% static 'images/m1.jpg' %}" width="100%" height="200px" alt="...">
+                    <center><a class="btn btn-secondary" href="{% url 'Product' %}">Get it</a></center>
+
+                </div>
+                <div class="col">
+                    <img src="{% static 'images/m2.jpg' %}" width="100%" height="200px" alt="...">
+                    <center><a class="btn btn-secondary" href="{% url 'Product' %}">Get it</a></center>
+                </div>
+                <div class="col">
+                    <img src="{% static 'images/mi.jpg' %}" width="100%" height="200px" alt="...">
+                    <center><a class="btn btn-secondary" href="{% url 'Product' %}">Get it</a></center>
+                </div>
+                <div class="col">
+                    <img src="{% static 'images/apple2.jpg' %}" width="100%" height="200px" alt="...">
+                    <center><a class="btn btn-secondary" href="{% url 'Product' %}">Get it</a></center>
+                </div>
+            </div>
+        </section>
+        <br>
+        <hr>
+        <section class="container-fluid justify-content-center mb-3 mt-4 pt-3">
+            <center><h2>Customer Feedback</h2></center>    
+        <div class="container lg-8 md-6 sm-4 mt-3">
+            <div id="feedback" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner " style="font-family:Arial">
+                        <div class="carousel-item active">
+                        <p>"Lorem, ipsum dolor sit amet consectetur adipisicing elit. Expedita cupiditate quo sapiente aut velit dolor ipsum nemo! Quidem commodi laboriosam exercitationem architecto libero veniam sed, esse perspiciatis magnam amet dolorem ipsum dolorum minima vitae est impedit numquam non repellendus animi cupiditate? Exercitationem sint quisquam odio quos itaque explicabo, modi dolore"</p>
+                        </div>
+                        <div class="carousel-item">
+                        <p>"Lorem, ipsum dolor sit amet consectetur adipisicing elit. Expedita cupiditate quo sapiente aut velit dolor ipsum nemo! Quidem commodi laboriosam exercitationem architecto libero veniam sed, esse perspiciatis magnam amet dolorem ipsum dolorum minima vitae est impedit numquam non repellendus animi cupiditate? Exercitationem sint quisquam odio quos itaque explicabo, modi dolore"</p>
+                        </div>
+                        <div class="carousel-item">
+                        <p>"Lorem, ipsum dolor sit amet consectetur adipisicing elit. Expedita cupiditate quo sapiente aut velit dolor ipsum nemo! Quidem commodi laboriosam exercitationem architecto libero veniam sed, esse perspiciatis magnam amet dolorem ipsum dolorum minima vitae est impedit numquam non repellendus animi cupiditate? Exercitationem sint quisquam odio quos itaque explicabo, modi dolore"</p>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#feedback" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#feedback" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+        </div>
+        <section class="container-fluid justify-content-center  mb-3 mt-4 pt-3">
+            <div class="row" style="display:flex;background-color: black; height: 150px; ">
+                <div class="col" style="color: lightskyblue; font-family:monospace; margin: auto; margin-left: 10%;">
+                    <h3>Subscribe For early Access<br>Now!</h3>
+                </div>
+                <div class="col" style="margin: auto;">
+                    <form method="POST" class="form-control">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="email" class="form-control" id="subscribe" placeholder="Enter your email">
+                        </div>
+                        <center><button type="submit" class="btn btn-secondary">Subscribe</button></center>
+                        
+                    </form>
+                    
+                </div>
+            </div>
+        </section>
+    </section>
+
+{% endblock %}
